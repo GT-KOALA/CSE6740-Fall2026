@@ -1,6 +1,7 @@
 ---
 title: Transformer
 number: "17"
+contribution_group: "19"
 date: 2026-11-09
 summary: Learning contextual representations through attention and parallel sequence processing.
 status: published
