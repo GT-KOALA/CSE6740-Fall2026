@@ -6,7 +6,7 @@ slot_order: 4
 role: optional_topic
 role_label: Optional topic
 tab_title: Extension II
-assignee: unassigned
+assignee: ZhaoKunkai
 issue: 82
 ---
 ## Assignment pending
