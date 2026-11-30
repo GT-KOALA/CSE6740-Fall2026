@@ -7,7 +7,7 @@ role: course_material
 role_label: Course materials
 tab_title: Core explanation II
 assignee: unassigned
-issue: 86
+issue: null
 ---
 ## Assignment pending
 
