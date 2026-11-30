@@ -6,7 +6,7 @@ slot_order: 1
 role: course_material
 role_label: Course materials
 tab_title: Core explanation I
-assignee: jai30
+assignee: IzzyS0408
 issue: 85
 ---
 ## Assignment pending
