@@ -91,7 +91,7 @@ The attention output for each token becomes a weighted sum of the values, where 
 
 ## Masking Operators
 
-Masking can be used to restrict what attentions we use. For example, we only want to compare information between current and previous tokens, not future tokens, so we can mask the upper triangular part of the matrix (not including the digonal). This prevents future information from influencing anything. 
+Masking can be used to restrict what attentions we use. Prior to softmax, future token logits are masked to negative infinity. For example, we only want to compare information between current and previous tokens, not future tokens, so we can mask the upper triangular part of the softmax input matrix (not including the digonal). This prevents future information from influencing anything. 
 
 <img width="656" height="149" alt="This image illustrates what the calculation of the attention matrix looks like with the upper triangular part of the normalized softmax (exluding the diagonal) discarded." src="https://github.com/user-attachments/assets/c4beaeaf-c6a9-4c32-bf3c-4edc4c226e4a" />
 
