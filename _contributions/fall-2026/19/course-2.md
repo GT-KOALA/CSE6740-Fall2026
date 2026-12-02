@@ -32,7 +32,7 @@ Following this step, all the outputs from the head are concatenated, and a final
 <img width="1020" height="528" alt="An image showing the architecture of a multi-head attention mechanism." src="https://github.com/user-attachments/assets/1f021c14-53eb-459e-9623-f1af30a5b774" />
 
 
-The best thing about this is that it comes at no extra cost because each head focuses on a smaller part of the embedding, so running on multiple heads costs the same as running on a full-width head.
+The best thing about this is that it comes with roughly similar computation at a fixed model width because each head focuses on a smaller part of the embedding, so running on multiple heads costs roughly the same as running on a full-width head. An important note is that it is not actually free; attention-weight storage and softmax overhead can grow with the number of heads.
 
 ## Building the Transformer Layer
 
@@ -46,7 +46,7 @@ Taking the sentence "I went to Georgia Tech CSE 6740 and learned" as the example
 
 Using Andrej Karpathy's minGPT model as an example, the PyTorch method for the aforementioned steps can be analyzed.
 
-The CausalSelfAttention class splits the embedding into chunks and then calculates q, k, and v. What was once (B, T, C) is now $$(B, n_h, T, C/n_h)$$ which means each head will get its own slice of the embedding.
+The CausalSelfAttention class calculates q, k, and v and then splits them. What was once (B, T, C) is now $$(B, n_h, T, C/n_h)$$ which means each head will get its own slice of q, k, and v.
 
 <img width="621" height="88" alt="An image displaying the splitting and calculation of q, k, and v" src="https://github.com/user-attachments/assets/1d4caf6f-064c-45ca-befe-07286b8d1372" />
 
@@ -102,11 +102,11 @@ GPT-2 comes in 4 sizes: gpt2, gpt2-medium, gpt2-large, and gpt2-xl. With more pa
 
 So then what do 1B parameters actually mean?
 
-Well, "1B parameters" means that the model has learned one billion numbers, and how much memory these numbers take depends on how many bytes are used per number. This is to say, depending on the precision of the parameters used, we can have different memory sizes.
+Well, "1B parameters" means that the model has learned one billion numbers, and how much memory these numbers take depends on how many bytes are used per number. The numbers below are just the memory needed to store the weights:
 - **32-bit float (FP32):** 4 bytes per parameter, so $$4 \text{ bytes} \times 10^9 = 4 \text{ GB}$$
 - **8-bit integer (INT8):** 1 byte per parameter, so $$1 \text{ byte} \times 10^9 = 1 \text{ GB}$$
 
-This only describes how much memory is needed to run the model, known as inference. Training needs much more than this and is usually at least 3 times more than that of the inference memory. The training memory is linearly dependent on the number of parameters and the number of intermediate variables and consists of weights, gradients, and the optimizer state.
+This only describes how much memory is needed for the weights; actually running inference needs more than this. Inference also needs temporary activations and, during cached generation, a KV cache. Training additionally stores saved activations, gradients, and optimizer state; its memory multiplier depends on the setup.
 
 ## Challenges of Transformers
 
@@ -114,7 +114,7 @@ Training stability is a major challenge of some transformers, and the breakdown 
 
 What makes a transformer better than an RNN?
 
-A transformer is faster because it computes all positions in parallel, unlike an RNN, which has to process tokens one after another. In a transformer, it is also simple to tie one token to any other, but in an RNN the information must go through many steps, and it fades with each step in the process. This also ties into memory, which in a transformer holds each token's representation. In an RNN, it only holds what's able to fit in the hidden state. This is why there is no vanishing gradient issue for the transformer: it stores all the tokens in memory, so gradients aren't vanishing. In a transformer, gradients also aren't vanishing because there are identity shortcuts that allow for skips. The advantage of RNN, however, is that it is linear in its computation cost, whereas the transformer is quadratic. This is the same for memory, where RNN is linear in terms of sequence length and a transformer is quadratic.
+A transformer is faster because it computes all positions in parallel when working with known tokens, unlike an RNN, which has to process tokens one after another. An important distinction here is again that parallelization is for known tokens; autoregressive generation still produces them sequentially. In a transformer, it is also simple to tie one token to any other, but in an RNN the information must go through many steps, and it fades with each step in the process. This also ties into memory, which in a transformer holds each token's representation. In an RNN, it only holds what's able to fit in the hidden state. This is why there is less of a vanishing gradient issue for the transformer: it stores all the tokens in memory, so gradients aren't as prone to vanishing. Transformers are not completely immune; gradients can still vanish through depth. In a transformer, residual connections simply help gradients flow by allowing them to skip layers; it isn't foolproof. The advantage of RNN, however, is that it is linear in its computation cost, whereas the transformer is quadratic. This is the same for memory, where RNN is linear in terms of sequence length and a transformer is quadratic.
 
 ## Applications
 
@@ -126,7 +126,7 @@ The following image shows how a transformer is used. A source sentence is fed in
 
 The earlier explanation makes it seem like a pretrained model can only be used for generation, and while it can be, this isn't all that it is good for. It can also be used to extract features! A sequence can be fed in, such as a picture, and it can be run through the transformer and stopped at the last layer, outputting the vector instead of generating another vector with the decoder. This can be used to compare features and extract what is important. For example, on social media, banning certain language detection can come through looking at vector outputs from a pretrained model.
 
-Transformers can also be used for multimodal training, such as text-to-image generation with CLIP. A transformer can take in some text, turn it into some vector, and then, by training another encoder on the image the caption is attached to, this encoder can make each image hold some vector of values. This can then be compared, and weights can be modified to fit it to the text encoder's vector. Essentially, compare the two encoder vectors and pull similarities together while forcing differences to be further apart.
+Transformers can also be used for multimodal training, such as a text–image representation model with CLIP. CLIP itself does not generate the images; it simply learns the embeddings that other models like DALL·E 2 can use. A transformer can take in some text, turn it into some vector, and then, by training another encoder on the image the caption is attached to, this encoder can make each image hold some vector of values. This can then be compared, and weights can be modified to fit it to the text encoder's vector. Essentially, compare the two encoder vectors and pull similarities together while forcing differences to be further apart.
 
 ## Vision Transformers (ViT)
 
@@ -138,7 +138,7 @@ This is when the transformer is applied to images to extract certain features. T
 
 ## References
 
-CSE 6740, Lecture 19: Transformers, slides 18–36 (Fall 2026). [Lecture 19 slide deck](/assets/semesters/fall-2026/lectures/19/lecture-19-transformers.pdf)
+CSE 6740, Lecture 19: Transformers, slides 18–36 (Fall 2026). [Lecture 19 slide deck](/Gatech-CSE6740/assets/semesters/fall-2026/lectures/19/lecture-19-transformers.pdf)
 
 Vaswani et al., "Attention Is All You Need," NeurIPS 2017. https://arxiv.org/abs/1706.03762
 
