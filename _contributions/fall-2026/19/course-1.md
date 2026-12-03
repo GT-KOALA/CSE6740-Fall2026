@@ -31,12 +31,12 @@ $$
 
 In order for the self-attention to be calculated, we need values, keys, and queries, which are calculated using weight matrices. These weight matrices are learned during training. Having three different weight matrices allows for the tokens to be represented in the three needed ways.
 
-$\text{Values: }V = XW^v \quad \in \mathbb{R}^{L \times d_v}, \quad \text{Keys: } K = XW^k \quad \in \mathbb{R}^{L \times d_k}, \quad \text{Queries: } Q = XW^q \quad \in \mathbb{R}^{L \times d_k}$
+$$\text{Values: }V = XW^v \quad \in \mathbb{R}^{L \times d_v}, \quad \text{Keys: } K = XW^k \quad \in \mathbb{R}^{L \times d_k}, \quad \text{Queries: } Q = XW^q \quad \in \mathbb{R}^{L \times d_k}$$
 
 The values (V) represent the information that will be combined to generate the attention output. The keys (K) are representations of the tokens that are used to determine how relevant a token is to other tokens are in a query. The queries (Q) represent what information each token is looking for. Each token has its own value, key, and query; individually, 
-- Each query $q_i$ is computed by $x_i W^q$. 
-- Each key $k_i$ is computed by $x_i W^k$. 
-- Each value $v_i$ is computed by $x_i W^v$. 
+- Each query $$q_i$$ is computed by $$x_i W^q$$.
+- Each key $$k_i$$ is computed by $$x_i W^k$$.
+- Each value $$v_i$$ is computed by $$x_i W^v$$.
 
 In the below example, each word in the following sentence represents a token, each with its own corresponding query, key, and value. 
 
@@ -71,13 +71,13 @@ $$
 
 <img width="815" height="126" alt="Image showing each row qi being multiplied with each column kj transpose equaling all the sij elements making up the similarity matrix. It then shows after normalization/ row-wise softmax each element becomes s'ij." src="https://github.com/user-attachments/assets/b9a7e71f-8cae-43da-90e0-b10e4330e6bc" />
 
-Dividing by $\sqrt{d_k}$ prevents the dot products from becoming too large when the dimensions of the vectors increase, essentially cancelling out the effect of dimensionality. The softmax function converts the similarity scores into nonnegative weights that sum together to 1 for each row. These normalized/scale similarity scores then represent the weights that represent the importance of each token to be applied to the values.
+Dividing by $$\sqrt{d_k}$$ prevents the dot products from becoming too large when the dimensions of the vectors increase, essentially cancelling out the effect of dimensionality. The softmax function converts the similarity scores into nonnegative weights that sum together to 1 for each row. These normalized/scale similarity scores then represent the weights that represent the importance of each token to be applied to the values.
 
 Each row of the similarity matrix represents how similar every token is to that specific token. For example, the first row: 
-$`s'_{11}`$, $`s'_{12}`$, ..., $`s'_{1L}`$
+$$s'_{11}$$, $$s'_{12}$$, ..., $$s'_{1L}$$
 represents how similar each token (token 1 through L) is to token 1. 
 
-Finally, the attention is calculated by multiplying the normalized softmax with V to get a resulting matrix in $\mathbb{R}^{L \times d_v}$. This looks like: 
+Finally, the attention is calculated by multiplying the normalized softmax with V to get a resulting matrix in $$\mathbb{R}^{L \times d_v}$$. This looks like:
 
 $$
 Attention(Q,K,V) = softmax(\frac{QK^{\top}}{\sqrt{d_k}})V
@@ -87,7 +87,7 @@ Visually,
 
 <img width="462" height="155" alt="This image shows how the attention matrix is created. It shows all elements of the normalized softmax being multiplied by each row vector vj giving us each row of the attention matrix ai. " src="https://github.com/user-attachments/assets/5194af0c-af1d-40b7-b5fc-8a187747c542" />
 
-The attention output for each token becomes a weighted sum of the values, where the weights represent the similarity between the query and token keys. This output is $L \times d_v$. Altogether, this process allows each token to include relevant information from other tokens in the given sequence. 
+The attention output for each token becomes a weighted sum of the values, where the weights represent the similarity between the query and token keys. This output is $$L \times d_v$$. Altogether, this process allows each token to include relevant information from other tokens in the given sequence.
 
 ## Masking Operators
 
