@@ -11,3 +11,4 @@ maximum_changed_files_per_student_pr: 1
 additional_lecture_groups:
   - 16-diffusion
   - 17-diffusion
+  - "25"
