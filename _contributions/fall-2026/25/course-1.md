@@ -6,7 +6,7 @@ slot_order: 1
 role: course_material
 role_label: Course materials
 tab_title: Core explanation I
-assignee: unassigned
+assignee: William-www
 issue: 97
 ---
 ## Assignment pending
