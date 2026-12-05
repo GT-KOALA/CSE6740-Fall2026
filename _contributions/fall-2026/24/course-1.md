@@ -16,7 +16,7 @@ issue: 87
   When there are too many states to store a value table, we learn a parameterized function $f (s; w)$ instead and train it with gradient descent (GD), like a regression problem. The difference from standard regression is that we must construct the labels ourselves from experience.
 
 ### _Introduction_: 
-  In the last few lectures, we talked about policy evaluation and policy iteration to learn the action-value (Q) and state-value (V) functions. In practice, we have a finite number of states and actions that we can represent in tables, which can be problematic for model-free learning. So we don't need to maintain the table for RL using models; we can just maintain the function. 
+  In the last few lectures, we talked about policy evaluation and policy iteration to learn the action-value (Q) and state-value (V) functions. In practice, we might have a large number of or continuous states and actions that we can't represent in tables, which can be problematic for model-free learning. So we don't need to maintain a table for RL with models; we can just maintain the functions. 
 
 ### _Function approximators_:
 We replace the table with a parameterized function:
