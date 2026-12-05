@@ -27,12 +27,13 @@ In class, we learned many function approximators, but we focused only on linear 
 Features. $\phi(s)$ is a vector of numbers that describes the state. For $Q$, the feature vector $\phi(s, a)$ describes the state and the action together. 
 So basically, treat state and action as features, and train V and Q as target labels.
 
-**Linear approximator** \\
+**Linear approximator**:
+
 $$V(s;w) = \phi(s)^\top w, \qquad Q(s,a;w) = \phi(s,a)^\top w$$
 - Each weight $w_i$ says how much feature $i$ contributes to the value.
 - The gradient is: $\nabla_w V(s;w) = \phi(s)$.
 
-**Neural-network approximator** \\
+**Neural-network approximator**:
 $$V(s;w) = NN_w(s), \qquad Q(s,a;w) = NN_w(s,a)$$
 - $w$ means all the weights and biases of the network.
 - Each node computes a weighted sum ($\Sigma$) and then a nonlinearity ($\int$). These are the $\Sigma\!\int$ circles in the slide's diagram.
