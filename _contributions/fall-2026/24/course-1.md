@@ -34,6 +34,7 @@ $$V(s;w) = \phi(s)^\top w, \qquad Q(s,a;w) = \phi(s,a)^\top w$$
 - The gradient is: $\nabla_w V(s;w) = \phi(s)$.
 
 **Neural-network approximator**:
+
 $$V(s;w) = NN_w(s), \qquad Q(s,a;w) = NN_w(s,a)$$
 - $w$ means all the weights and biases of the network.
 - Each node computes a weighted sum ($\Sigma$) and then a nonlinearity ($\int$). These are the $\Sigma\!\int$ circles in the slide's diagram.
